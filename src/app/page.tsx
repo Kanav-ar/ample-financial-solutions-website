@@ -143,10 +143,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              A single point enquiry seeking support to raise funds from banks,
-              market by IPO, restructuring, facing insolvency issues under IBC.
-              Enquiries will be addressed by experts for solutions till
-              completion.
+              Single point window to raise funds by debt from banks and equity IPO, address insolvency issues under IBC
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4 lg:mt-10">
@@ -200,199 +197,18 @@ export default function HomePage() {
                 );
               })}
             </div>
-
-            <p className="mt-3 text-xs leading-5 text-slate-400">
-              Services are subject to the relevant professional's role,
-              eligibility and engagement terms.
-            </p>
           </div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section
-        id="services"
-        className="scroll-mt-32 mx-auto max-w-7xl px-5 py-20 sm:py-24 lg:px-8"
-      >
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b40]">
-            AREAS OF PROFESSIONAL SUPPORT{" "}
-          </p>
-
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#172b42] sm:text-4xl">
-            Identification of Issues
-          </h2>
-
-          <p className="mt-5 text-base leading-8 text-slate-600">
-            Explore the issues in which you need our consultancy. We will depute
-            appropriate professional to meet your requirements till we resolve
-            the issues.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {services.map((service) => {
-            const Icon = service.icon;
-
-            return (
-              <article
-                key={service.number}
-                className="group rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#d6c19d] hover:shadow-lg hover:shadow-slate-900/5 sm:p-8"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935]">
-                    <Icon size={23} />
-                  </span>
-                </div>
-
-                <h3 className="mt-6 text-xl font-semibold tracking-tight text-[#172b42]">
-                  {service.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {service.description}
-                </p>
-
-                {/* <Link
-                  href={service.href}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#8d6935]"
-                >
-                  Discuss this service
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform group-hover:translate-x-0.5"
-                  />
-                </Link> */}
-              </article>
-            );
-          })}
-        </div>
-      </section>
+     
 
       {/* About Section */}
-      <section
-        id="about"
-        className="scroll-mt-32 border-y border-slate-200 bg-[#f0eee8]"
-      >
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:py-24 lg:grid-cols-2 lg:items-center lg:px-8">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b40]">
-              About the Platform
-            </p>
-
-            <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-[#172b42] sm:text-4xl">
-              Bringing Professional Expertise at Business Premises{" "}
-            </h2>
-
-            <p className="mt-5 text-base leading-8 text-slate-600">
-              Ample Financial Solutions is designed to help businesses identify
-              the relevant service area.
-              Depending on the requirement, the appropriate professional or firm
-              will clarify scope of work, eligibility, terms and engagement
-              arrangements.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="text-lg font-semibold text-[#172b42]">
-              Starting point
-            </h3>
-
-            <p className="mt-2 text-sm leading-7 text-slate-600">
-              Tell us what your business needs, and your enquiry will be directed
-              to the appropriate professional, subject to their role and
-              availability.
-            </p>
-
-            <div className="mt-6 space-y-4">
-              {benefits.map((benefit) => (
-                <div key={benefit} className="flex items-start gap-3">
-                  <CheckCircle2
-                    size={20}
-                    className="mt-0.5 shrink-0 text-[#98713c]"
-                  />
-
-                  <p className="text-sm leading-6 text-slate-700">{benefit}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+     
 
       {/* Contact Section */}
-      <section id="contact" className="scroll-mt-32 bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-[#172b42] px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12 lg:px-14 lg:py-14">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#e3c797]/15 sm:h-96 sm:w-96"
-            />
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-10 -top-14 h-56 w-56 rounded-full border border-[#e3c797]/10 sm:h-80 sm:w-80"
-            />
-
-            <div className="relative grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#e3c797]/30 bg-white/5 px-3 py-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#e3c797]" />
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e3c797]">
-                    Let’s Start a Conversation
-                  </span>
-                </div>
-
-                <h2 className="mt-6 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                  Let’s discuss your
-                  <span className="text-[#e3c797]">
-                    {" "}
-                    business requirements.
-                  </span>
-                </h2>
-
-                <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-                  Looking for guidance on banking and credit, IBC and NCLT
-                  matters, capital markets, taxation, or regulatory compliance?
-                  Share your requirements with us so we can understand your
-                  needs and discuss the appropriate next steps.
-                </p>
-
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {[
-                    "Banking & Credit",
-                    "IBC & NCLT",
-                    "Capital Markets",
-                    "Taxation & Compliance",
-                  ].map((service) => (
-                    <span
-                      key={service}
-                      className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-slate-200"
-                    >
-                      {service}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="relative flex flex-col items-start gap-4 md:items-start md:pl-6">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#e3c797] px-6 py-4 text-sm font-semibold text-[#172b42] transition-all duration-200 hover:bg-[#f0dcb5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3c797] focus-visible:ring-offset-2 focus-visible:ring-offset-[#172b42]"
-                >
-                  Discuss Your Requirement
-                  <ArrowUpRight size={18} />
-                </Link>
-
-                <p className="max-w-xs text-xs leading-6 text-slate-400">
-                  Tell us a little about your organisation or enquiry through
-                  our contact form.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+     
     </main>
   );
 }
