@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import {
   ArrowRight,
@@ -57,12 +58,14 @@ const areas = [
   },
   {
     title: "IPO & Listing on SME Exchange",
-    description: "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
+    description:
+      "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
     icon: ChartCandlestick,
   },
   {
     title: "IBC Consultancy",
-    description: "Before admission/during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
+    description:
+      "Before admission/during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
     icon: Scale,
   },
   // {
@@ -122,12 +125,15 @@ const benefits = [
 export default function HomePage() {
   return (
     <main>
+      {/* Hero Section */}
       <section className="relative overflow-hidden bg-[#172b42] text-white">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
         <div className="absolute -right-12 -top-12 h-56 w-56 rounded-full border border-white/10" />
 
-        <div className="relative mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:py-19 lg:grid-cols-[1.2fr_0.8fr] lg:px-8 lg:py-21">
-          <div className="lg:pt-8">
+        <div className="relative mx-auto grid max-w-7xl items-stretch gap-10 px-5 py-16 sm:gap-12 sm:py-20 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-20">
+
+          {/* Left: Hero Content */}
+          <div className="flex flex-col justify-center lg:py-8">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#e3c797]">
               Finance · Insolvency · Taxation
             </p>
@@ -143,10 +149,10 @@ export default function HomePage() {
               completion.
             </p>
 
-            <div className="mt-8 md:mt-12 lg:mt-16 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-4 lg:mt-10">
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#e3c797] px-5 py-3.5 text-sm md:text-md lg:text-lg font-semibold text-[#172b42] transition-colors hover:bg-[#f0d9ae]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#e3c797] px-5 py-3.5 text-sm font-semibold text-[#172b42] transition-colors hover:bg-[#f0d9ae] sm:text-base"
               >
                 Explore Our Services
                 <ArrowRight size={17} />
@@ -154,7 +160,7 @@ export default function HomePage() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3.5 text-sm md:text-md lg:text-lg font-medium transition-colors hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3.5 text-sm font-medium transition-colors hover:bg-white/10 sm:text-base"
               >
                 Discuss Your Requirement
                 <ArrowUpRight size={17} />
@@ -162,38 +168,40 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm sm:p-8">
-            <p className="text-lg font-bold uppercase tracking-[0.2em] text-[#e3c797]">
+          {/* Right: Expertise Card */}
+          <div className="min-w-0 self-center rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-sm sm:p-6 lg:p-7">
+            <p className="text-base font-bold uppercase tracking-[0.16em] text-[#e3c797] sm:text-lg">
               Our expertise as CFO & RP
             </p>
 
-            <div className="mt-5 divide-y divide-white/10">
+            <div className="mt-4 divide-y divide-white/10">
               {areas.map((service) => {
                 const Icon = service.icon;
 
                 return (
                   <div
                     key={service.title}
-                    className="flex items-center gap-4 py-5"
+                    className="flex items-start gap-3 py-3"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#e3c797]">
-                      <Icon size={21} />
+                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#e3c797]">
+                      <Icon size={19} />
                     </span>
 
-                    <div className="min-w-0">
-                      <p className="text-md font-semibold text-slate-400">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-slate-300">
                         {service.title}
                       </p>
-                      <h2 className="mt-1 text-sm font-medium leading-6 sm:text-base">
+
+                      <p className="mt-1 text-xs leading-5 text-slate-400 sm:text-sm">
                         {service.description}
-                      </h2>
+                      </p>
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            <p className="mt-4 text-xs leading-6 text-slate-400">
+            <p className="mt-3 text-xs leading-5 text-slate-400">
               Services are subject to the relevant professional's role,
               eligibility and engagement terms.
             </p>
@@ -201,6 +209,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Services Section */}
       <section
         id="services"
         className="scroll-mt-32 mx-auto max-w-7xl px-5 py-20 sm:py-24 lg:px-8"
@@ -260,6 +269,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* About Section */}
       <section
         id="about"
         className="scroll-mt-32 border-y border-slate-200 bg-[#f0eee8]"
@@ -310,6 +320,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Contact Section */}
       <section id="contact" className="scroll-mt-32 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl bg-[#172b42] px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12 lg:px-14 lg:py-14">
@@ -317,6 +328,7 @@ export default function HomePage() {
               aria-hidden="true"
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#e3c797]/15 sm:h-96 sm:w-96"
             />
+
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-10 -top-14 h-56 w-56 rounded-full border border-[#e3c797]/10 sm:h-80 sm:w-80"

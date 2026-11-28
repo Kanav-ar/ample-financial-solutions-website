@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Calculator,
   ChartCandlestick,
   CheckLine,
   ClipboardPenLine,
   Landmark,
   Scale,
-  TrendingUp,
   UserRoundPen,
 } from "lucide-react";
 
