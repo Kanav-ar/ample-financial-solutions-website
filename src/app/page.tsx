@@ -143,7 +143,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              Single point window to raise funds by debt from banks and equity IPO, address insolvency issues under IBC
+              Single point window to raise funds by debt from banks and equity by IPO, address insolvency issues under IBC
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4 lg:mt-10">
