@@ -72,6 +72,12 @@ const areas = [
     icon: UserRoundPen,
   },
   {
+    title: "IBC Consultancy",
+    description:
+      "Before admission / during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
+    icon: Scale,
+  },
+  {
     title: "Banking",
     description:
       "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review by bankers on out panel",
@@ -80,14 +86,8 @@ const areas = [
   {
     title: "IPO & Listing on SME Exchange",
     description:
-      "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
+    "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
     icon: ChartCandlestick,
-  },
-  {
-    title: "IBC Consultancy",
-    description:
-      "Before admission/during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
-    icon: Scale,
   },
   // {
   //   title: "Taxation",
@@ -97,7 +97,7 @@ const areas = [
   {
     title: "Compliance",
     description:
-      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws/ refulations",
+      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations",
     icon: CheckLine,
   },
 ];
@@ -107,18 +107,18 @@ export default function ServicesPage() {
     <main>
       <section className="bg-[#172b42] text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
+          {/* <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
             What We Cover
-          </p>
+          </p> */}
 
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-            Service areas
+          <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            Our Services
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300">
+          {/* <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300">
             Depending on the requirement, we will help identify an appropriate
             service area and the relevant professional support.
-          </p>
+          </p> */}
         </div>
       </section>
 
@@ -138,43 +138,37 @@ export default function ServicesPage() {
           </p>
         </div> */}
 
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {areas.map((area) => {
-            const Icon = area.icon;
+       
+<div className="grid gap-5 sm:grid-cols-2">
+  {areas.map((area, index) => {
+    const Icon = area.icon;
 
-            return (
-              <article
-                key={area.title}
-                className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d6c19d] hover:shadow-lg hover:shadow-slate-900/5 sm:p-8"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935] transition-colors group-hover:bg-[#172b42] group-hover:text-white">
-                    <Icon size={23} strokeWidth={1.7} />
-                  </span>
-                </div>
-
-                <h2 className="mt-6 text-xl font-semibold tracking-tight text-[#172b42]">
-                  {area.title}
-                </h2>
-
-                <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
-                  {area.description}
-                </p>
-
-                {/* <Link
-                  href={area.href}
-                  className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#8d6935] transition-colors hover:text-[#172b42]"
-                > */}
-                {/* {area.action} */}
-                {/* <ArrowUpRight
-                    size={16}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  /> */}
-                {/* </Link> */}
-              </article>
-            );
-          })}
+    return (
+      <article
+        key={area.title}
+        className={`group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d6c19d] hover:shadow-lg hover:shadow-slate-900/5 sm:p-8 ${
+          index === areas.length - 1
+            ? "sm:col-span-2 sm:w-1/2 sm:justify-self-center"
+            : ""
+        }`}
+      >
+        <div className="flex items-start justify-between">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935] transition-colors group-hover:bg-[#172b42] group-hover:text-white">
+            <Icon size={23} strokeWidth={1.7} />
+          </span>
         </div>
+
+        <h2 className="mt-6 text-xl font-semibold tracking-tight text-[#172b42]">
+          {area.title}
+        </h2>
+
+        <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
+          {area.description}
+        </p>
+      </article>
+    );
+  })}
+</div>
 
         <div className="mt-10 rounded-2xl border border-slate-200 bg-[#f7f6f2] p-6 sm:p-8">
           <h3 className="text-lg font-semibold text-[#172b42]">
