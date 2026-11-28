@@ -209,11 +209,11 @@ export default function AboutPage() {
                   Finance & Company Secretary of reputed listed companies and as
                   Insolvency Professional for last over 9 years appointed as
                   IRP/ RP of ten companies by leading banks including SBI, PNB,
-                  Bank of India ICICI Bank, Yes Bank, Indusind Bank and NBFCs
+                  Bank of India ICICI Bank, Yes Bank, Indusind Bank and NBFCs.
                 </p>
 
                 <p>
-                  As leader, Mr Munjal enjoys support of senior bankers, merchant bankers, IPE with experienced IPs, legal professionals including Ex- NCLT Members and established accounting firms to address taxation and handle compliance under various laws and regulations
+                  As leader, Mr Munjal enjoys support of senior bankers, merchant bankers, IPE with experienced IPs, legal professionals including Ex- NCLT Members and established accounting firms to address taxation and handle compliance under various laws and regulations.
                 </p>
               </div>
 
