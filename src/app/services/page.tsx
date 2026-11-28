@@ -86,7 +86,7 @@ const areas = [
   {
     title: "IPO & Listing on SME Exchange",
     description:
-    "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
+      "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
     icon: ChartCandlestick,
   },
   // {
@@ -138,37 +138,36 @@ export default function ServicesPage() {
           </p>
         </div> */}
 
-       
-<div className="grid gap-5 sm:grid-cols-2">
-  {areas.map((area, index) => {
-    const Icon = area.icon;
+        <div className="grid gap-5 sm:grid-cols-2">
+          {areas.map((area, index) => {
+            const Icon = area.icon;
 
-    return (
-      <article
-        key={area.title}
-        className={`group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d6c19d] hover:shadow-lg hover:shadow-slate-900/5 sm:p-8 ${
-          index === areas.length - 1
-            ? "sm:col-span-2 sm:w-1/2 sm:justify-self-center"
-            : ""
-        }`}
-      >
-        <div className="flex items-start justify-between">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935] transition-colors group-hover:bg-[#172b42] group-hover:text-white">
-            <Icon size={23} strokeWidth={1.7} />
-          </span>
-        </div>
+            return (
+              <article
+                key={area.title}
+                className={`group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#d6c19d] hover:shadow-lg hover:shadow-slate-900/5 sm:p-8 ${
+                  index === areas.length - 1
+                    ? "sm:col-span-2 sm:w-1/2 sm:justify-self-center"
+                    : ""
+                }`}
+              >
+                <div className="flex items-start justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935] transition-colors group-hover:bg-[#172b42] group-hover:text-white">
+                    <Icon size={23} strokeWidth={1.7} />
+                  </span>
+                </div>
 
-        <h2 className="mt-6 text-xl font-semibold tracking-tight text-[#172b42]">
-          {area.title}
-        </h2>
+                <h2 className="mt-6 text-xl font-semibold tracking-tight text-[#172b42]">
+                  {area.title}
+                </h2>
 
-        <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
-          {area.description}
-        </p>
-      </article>
-    );
-  })}
-</div>
+                <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
+                  {area.description}
+                </p>
+              </article>
+            );
+          })}
+        </div> 
 
         <div className="mt-10 rounded-2xl border border-slate-200 bg-[#f7f6f2] p-6 sm:p-8">
           <h3 className="text-lg font-semibold text-[#172b42]">
