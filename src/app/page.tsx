@@ -65,7 +65,7 @@ const areas = [
   {
     title: "IBC Consultancy",
     description:
-      "Before admission/during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
+      "Before admission / during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
     icon: Scale,
   },
   // {
@@ -76,7 +76,7 @@ const areas = [
   {
     title: "Compliance",
     description:
-      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws/ regulations",
+      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations",
     icon: CheckLine,
   },
 ];
