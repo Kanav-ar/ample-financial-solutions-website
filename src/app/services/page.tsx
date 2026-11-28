@@ -68,13 +68,13 @@ const areas = [
   {
     title: "Virtual CFO",
     description:
-      "We help in saving without sacrificing quality, huge salary payout of full time CFO by assisting promoters & CEO  both online and offline in overall financial management",
+      "We help in saving cost without sacrificing quality, avoid huge salary payout of full time CFO by assisting promoters & CEO  both online and offline in overall financial management",
     icon: UserRoundPen,
   },
   {
     title: "IBC Consultancy",
     description:
-      "Before admission / during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
+      "Before admission by NCLT during CIRP period for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
     icon: Scale,
   },
   {
@@ -86,7 +86,7 @@ const areas = [
   {
     title: "IPO & Listing on SME Exchange",
     description:
-      "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
+      "Credentials of companies raising IPO appraised by experts in merchant banking before launching IPO decisions and marketing IPO at minimum expense",
     icon: ChartCandlestick,
   },
   // {

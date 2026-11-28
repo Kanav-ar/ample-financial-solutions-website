@@ -47,25 +47,25 @@ const areas = [
   {
     title: "Virtual CFO",
     description:
-      "Assist promoters & CEO  both online and offline in overall financial management",
+      "We help in saving without sacrificing quality huge salary payout of full time CFO by assisting promoters assist promoters & CEO  both online and offline in overall financial management",
     icon: UserRoundPen,
   },
   {
     title: "Banking",
     description:
-      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review by bankers on out panel",
+      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review with bankers on our panel",
     icon: Landmark,
   },
   {
     title: "IPO & Listing on SME Exchange",
     description:
-      "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
+      "Credentials of companies raising IPO appraised by experts in merchant banking before launching IPO decision and marketing IPO at minimum expense",
     icon: ChartCandlestick,
   },
   {
     title: "IBC Consultancy",
     description:
-      "Before admission / during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
+      "Before admission by NCLT during CIRP period for applicants, claims submissions by creditors, preparation and negotiation of resolution plans with CoC for RAs till successful",
     icon: Scale,
   },
   // {
@@ -81,46 +81,6 @@ const areas = [
   },
 ];
 
-const services = [
-  {
-    number: "01",
-    href: "/services/bank-finance",
-    title: "Credit & Banking Services",
-    description:
-      "Preparation of CMA data and Bank finance proposals. Quantum of credit decisions by concerned Bank in consultation with client.",
-    icon: Landmark,
-  },
-  {
-    number: "02",
-    href: "/services/ibc-nclt",
-    title: "IBC & NCLT Consultancy",
-    description:
-      "Identify the issues pertaining to insolvency. Addressing the issues by preparation of proposals of restructering and/or with resolution plans acceptable to banks & avoid insolvency under IBC. Replying to legal notices & attending to petitions before NCLT in consultaion with legal experts wherever required.",
-    icon: Scale,
-  },
-  {
-    number: "03",
-    href: "/services/capital-markets",
-    title: "Fund Raising through IPO",
-    description:
-      "To understand the funds requirement in consulation with the promotors based on the financials of the company. And coordination with merchant bankers to determine the pricing of share & quantum of IPO.",
-    icon: TrendingUp,
-  },
-  {
-    number: "04",
-    href: "/services/taxation",
-    title: "Direct & Indirect Taxation",
-    description:
-      "Attending & addressing online to income tax & GST notices. Online submission & offline representation before the authorities as requried vide notices.",
-    icon: Calculator,
-  },
-];
-
-const benefits = [
-  "A clear starting point for describing your requirement",
-  "Enquiries organised according to the relevant service area",
-  "Engagement details clarified with the relevant provider",
-];
 
 export default function HomePage() {
   return (
@@ -143,7 +103,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              Single point window to raise funds by debt from banks and equity by IPO, address insolvency issues under IBC
+              Single point window to raise funds by debt from banks and equity by IPO. Address insolvency issues under IBC
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4 lg:mt-10">

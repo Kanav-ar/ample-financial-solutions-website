@@ -167,8 +167,6 @@ export default function AboutPage() {
 
       <section className="border-y border-slate-200 bg-[#f7f6f2]">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-       
-
           <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div className="mx-auto w-full max-w-md">
               <div className="mx-auto w-full max-w-md">
@@ -205,24 +203,17 @@ export default function AboutPage() {
 
               <div className="mt-6 space-y-5 text-base leading-8 text-slate-600">
                 <p>
-                  CA Naresh Kumar Munjal is the founder of Ample Financial
-                  Solutions. He brings 45 years of experience in corporate
-                  finance, including work relating to IPOs, banking as CFO and
-                  taxation.
+                  Chartered Accountant Company Secretary and registered as
+                  Insolvency Professional with IBBI. He brings 45 years of
+                  experience in financial management including as CFO/Director
+                  Finance & Company Secretary of reputed listed companies and as
+                  Insolvency Professional for last over 9 years appointed as
+                  IRP/ RP of ten companies by leading banks including SBI, PNB,
+                  Bank of India ICICI Bank, Yes Bank, Indusind Bank and NBFCs
                 </p>
 
                 <p>
-                  His professional qualifications include Chartered Accountancy
-                  and Company Secretary, and he is an Insolvency Professional
-                  registered with the Insolvency and Bankruptcy Board of India
-                  (IBBI).
-                </p>
-
-                <p>
-                  Through Ample Financial Solutions, the aim is to help
-                  businesses identify relevant professional support for their
-                  financial, capital-market, insolvency and taxation-related
-                  requirements.
+                  As leader, Mr Munjal enjoys support of senior bankers, merchant bankers, IPE with experienced IPs, legal professionals including Ex- NCLT Members and established accounting firms to address taxation and handle compliance under various laws and regulations
                 </p>
               </div>
 
