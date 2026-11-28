@@ -52,28 +52,28 @@ const areas = [
   {
     title: "Banking",
     description:
-      "Credit facilities and loans at best rates supported by bankers",
+      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review by bankers on out panel",
     icon: Landmark,
   },
   {
     title: "IPO & Listing on SME Exchange",
-    description: "IPO managed by leading Merchant Bankers at minimum expense",
+    description: "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
     icon: ChartCandlestick,
   },
   {
     title: "IBC Consultancy",
-    description: "By leading experienced IPs & Ex-NCLT Members",
+    description: "Before admission/during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
     icon: Scale,
   },
-  {
-    title: "Taxation",
-    description: "Direct & Indirect by leading CA firms",
-    icon: ClipboardPenLine,
-  },
+  // {
+  //   title: "Taxation",
+  //   description: "Direct & Indirect by leading CA firms",
+  //   icon: ClipboardPenLine,
+  // },
   {
     title: "Compliance",
     description:
-      "Company Law matters including SEBI, IBC & Taxation including GST",
+      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws/ refulations",
     icon: CheckLine,
   },
 ];

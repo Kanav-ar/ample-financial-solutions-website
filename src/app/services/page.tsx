@@ -134,9 +134,8 @@ export default function ServicesPage() {
           </h2>
 
           <p className="mt-4 text-base leading-7 text-slate-600">
-            Tell us what your business needs. Depending on the requirement, we
-            will help identify an appropriate service area and the relevant
-            professional support.
+            Depending on the requirement, we will help identify an appropriate
+            service area and the relevant professional support.
           </p>
         </div>
 
