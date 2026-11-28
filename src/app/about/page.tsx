@@ -88,24 +88,23 @@ export default function AboutPage() {
     <main>
       <section className="bg-[#172b42] text-white">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:py-24 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
+          {/* <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
             About Ample Financial Solutions
-          </p>
+          </p> */}
 
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            A starting point for your business&apos;s professional support
-            needs.
+          <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            Meet The Founder
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+          {/* <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
             We aim to help businesses identify the relevant service area and
             enquire about appropriate professional support for their financial,
             restructuring, capital-market and taxation requirements.
-          </p>
+          </p> */}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
+      {/* <section className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b40]">
@@ -164,24 +163,11 @@ export default function AboutPage() {
             );
           })}
         </div>
-      </section>
+      </section> */}
 
       <section className="border-y border-slate-200 bg-[#f7f6f2]">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-          <div className="mb-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b40]">
-              Leadership
-            </p>
-
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#172b42] sm:text-4xl">
-              Meet the Founder
-            </h2>
-
-            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-              Leadership grounded in professional qualifications and experience
-              across corporate finance and related fields.
-            </p>
-          </div>
+       
 
           <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div className="mx-auto w-full max-w-md">
