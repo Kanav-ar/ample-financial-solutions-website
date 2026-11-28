@@ -134,9 +134,9 @@ export default function HomePage() {
 
           {/* Left: Hero Content */}
           <div className="flex flex-col justify-center lg:py-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#e3c797]">
+            {/* <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#e3c797]">
               Finance · Insolvency · Taxation
-            </p>
+            </p> */}
 
             <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Financial Decisions & Insolvency Resolutions - Connect with Right Professionals
