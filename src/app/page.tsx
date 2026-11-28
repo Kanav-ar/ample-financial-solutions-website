@@ -76,7 +76,7 @@ const areas = [
   {
     title: "Compliance",
     description:
-      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws/ refulations",
+      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws/ regulations",
     icon: CheckLine,
   },
 ];
@@ -138,7 +138,7 @@ export default function HomePage() {
               Finance · Insolvency · Taxation
             </p> */}
 
-            <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Financial Decisions & Insolvency Resolutions - Connect with Right Professionals
             </h1>
 
@@ -155,13 +155,13 @@ export default function HomePage() {
                 <ArrowRight size={17} />
               </Link>
 
-              <Link
+              {/* <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3.5 text-sm font-medium transition-colors hover:bg-white/10 sm:text-base"
               >
                 Discuss Your Requirement
-                <ArrowUpRight size={17} />
-              </Link>
+                <ArrowUpRight size={17} /> */}
+              {/* </Link> */}
             </div>
           </div>
 
