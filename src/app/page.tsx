@@ -139,7 +139,7 @@ export default function HomePage() {
             </p>
 
             <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Financial Business Decisions - Connect with Right Professionals
+              Financial Business Decisions & Insolvency Resolutions - Connect with Right Professionals
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
