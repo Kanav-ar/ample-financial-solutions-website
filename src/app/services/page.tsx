@@ -79,12 +79,14 @@ const areas = [
   },
   {
     title: "IPO & Listing on SME Exchange",
-    description: "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
+    description:
+      "Credentials of companies raising IPO appraised by experts in merchant banking before decisions and marketing IPO at minimum expense",
     icon: ChartCandlestick,
   },
   {
     title: "IBC Consultancy",
-    description: "Before admission/during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
+    description:
+      "Before admission/during CIRP period by NCLT for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful",
     icon: Scale,
   },
   // {
@@ -106,23 +108,22 @@ export default function ServicesPage() {
       <section className="bg-[#172b42] text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
-            Areas of Professional Support
+            What We Cover
           </p>
 
           <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-            Explore the Right Professional.
+            Service areas
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300">
-            From banking and corporate finance to capital markets, insolvency,
-            taxation and compliance, explore the areas relevant to your business
-            requirements.
+            Depending on the requirement, we will help identify an appropriate
+            service area and the relevant professional support.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-        <div className="mb-10 max-w-2xl">
+        {/* <div className="mb-10 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b40]">
             What We Cover
           </p>
@@ -135,7 +136,7 @@ export default function ServicesPage() {
             Depending on the requirement, we will help identify an appropriate
             service area and the relevant professional support.
           </p>
-        </div>
+        </div> */}
 
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {areas.map((area) => {
