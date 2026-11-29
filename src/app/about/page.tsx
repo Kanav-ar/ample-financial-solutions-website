@@ -17,24 +17,24 @@ export const metadata: Metadata = {
   title: "About Us",
 
   description:
-    "Learn about Ample Financial Solutions, its founder, and its network " +
+    "Learn about IBC Banking Financial Solutions, its founder, and its network " +
     "of professionals supporting business finance, insolvency and " +
     "restructuring, capital markets, and taxation requirements.",
 
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Ample Financial Solutions",
-    title: "About Us | Ample Financial Solutions",
+    siteName: "IBC Banking Financial Solutions",
+    title: "About Us | IBC Banking Financial Solutions",
     description:
       "Meet the founder and learn about the professional network " +
-      "supporting Ample Financial Solutions across business finance, " +
+      "supporting IBC Banking Financial Solutions across business finance, " +
       "IBC and NCLT matters, capital markets, and taxation.",
   },
 
   twitter: {
     card: "summary",
-    title: "About Us | Ample Financial Solutions",
+    title: "About Us | IBC Banking Financial Solutions",
     description:
       "Learn about our founder, approach, and network of professionals " +
       "supporting business and financial advisory enquiries.",
@@ -77,7 +77,7 @@ export default function AboutPage() {
             Management Team
           </p>
 
-          <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
             Meet The Founder
           </h1>
 
@@ -89,66 +89,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* <section className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b40]">
-              Our Approach
-            </p>
-
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#172b42] sm:text-4xl">
-              Understand your requirement
-            </h2>
-          </div>
-
-          <div className="space-y-5 text-base leading-8 text-slate-600">
-            <p>
-              Businesses can encounter requirements involving bank finance,
-              insolvency and restructuring, capital markets, and taxation.
-              Understanding the relevant service area is a useful first step in
-              finding appropriate professional assistance.
-            </p>
-
-            <p>
-              Ample Financial Solutions is intended to serve as an enquiry and
-              facilitation platform. Depending on the nature of the requirement,
-              an enquiry may be directed to the relevant professional or firm
-              for assessment and a separate engagement, where appropriate.
-            </p>
-
-            <p>
-              The identity of the service provider, applicable qualifications,
-              scope of work and engagement terms should be confirmed before
-              professional services begin.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
-          {principles.map((principle) => {
-            const Icon = principle.icon;
-
-            return (
-              <article
-                key={principle.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935]">
-                  <Icon size={23} />
-                </span>
-
-                <h3 className="mt-5 text-lg font-semibold text-[#172b42]">
-                  {principle.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {principle.description}
-                </p>
-              </article>
-            );
-          })}
-        </div>
-      </section> */}
+      
 
       <section className="border-y border-slate-200 bg-[#f7f6f2]">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
@@ -158,7 +99,7 @@ export default function AboutPage() {
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl">
                   <Image
                     src="/images/founderNMs-2.jpeg"
-                    alt="Founder of Ample Financial Solutions"
+                    alt="Founder of IBC Banking Financial Solutions"
                     fill
                     unoptimized
                     preload

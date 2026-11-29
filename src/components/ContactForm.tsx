@@ -423,7 +423,7 @@ export default function ContactForm() {
                   : undefined
               }
               className={fieldClass("company")}
-              placeholder="Your company (optional)"
+              placeholder="Your company"
             />
             {fieldError("company")}
           </div>
@@ -454,7 +454,7 @@ export default function ContactForm() {
                   : undefined
               }
               className={fieldClass("phone")}
-              placeholder="Your phone number (optional)"
+              placeholder="Your phone number"
             />
             {fieldError("phone")}
           </div>
@@ -501,7 +501,7 @@ export default function ContactForm() {
                 className="text-sm font-medium text-[#172b42]"
               >
                 Introduction
-                <span className="ml-1 text-slate-400">(Optional)</span>
+                <span className="ml-1 text-slate-400"></span>
               </label>
 
               <span className="text-xs text-slate-500">
