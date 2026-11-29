@@ -45,7 +45,7 @@ const areas = [
     icon: Scale,
   },
   {
-    title: "Banking",
+    title: "Banking Advisory",
     description:
     "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported with pre-approved review with bankers on our panel",
     icon: Landmark,
