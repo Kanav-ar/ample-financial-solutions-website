@@ -71,8 +71,7 @@ export default function Navbar() {
               </span>
 
               <span className="block text-[9px] leading-4 tracking-[0.08em] text-slate-500 sm:text-[10px]">
-                Platform for seeking funds from bank finance, IPO addressing
-                insolvency issues{" "}
+               Platform for Virtual CFO, Raising Finance from Banks & IPO, Addressing Insolvency Issues
               </span>
             </span>
           </Link>

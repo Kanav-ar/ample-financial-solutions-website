@@ -15,53 +15,7 @@ export const metadata: Metadata = {
     "Explore banking, SME exchange listing, IBC consultancy, taxation and compliance support areas offered through Ample Financial Solutions.",
 };
 
-// const areas = [
-//   {
-//     number: "01",
-//     href: "/services/bank-finance",
-//     title: "Banking",
-//     description:
-//       "Explore suitable credit facilities and loan options with relevant banking and corporate finance professionals. Financing terms and approvals remain subject to lender assessment.",
-//     icon: Landmark,
-//     action: "Explore this service",
-//   },
-//   {
-//     number: "02",
-//     href: "/services/capital-markets",
-//     title: "Listing on SME Exchange",
-//     description:
-//       "Explore SME exchange listing and IPO-related requirements, including cost considerations and coordination with relevant merchant bankers.",
-//     icon: TrendingUp,
-//     action: "Explore this service",
-//   },
-//   {
-//     number: "03",
-//     href: "/services/ibc-nclt",
-//     title: "IBC Consultancy",
-//     description:
-//       "Enquiries involving insolvency, restructuring and resolution-related matters, with relevant Insolvency Professionals and experienced specialists where appropriate.",
-//     icon: Scale,
-//     action: "Explore this service",
-//   },
-//   {
-//     number: "04",
-//     href: "/services/taxation",
-//     title: "Taxation",
-//     description:
-//       "Explore direct and indirect taxation requirements with relevant CA firms and qualified tax professionals, depending on the nature of the enquiry.",
-//     icon: Calculator,
-//     action: "Explore this service",
-//   },
-//   {
-//     number: "05",
-//     href: "/contact",
-//     title: "Compliance",
-//     description:
-//       "Enquire about company law and regulatory compliance requirements, including matters relating to SEBI, IBC and taxation.",
-//     icon: CheckLine,
-//     action: "Discuss your requirement",
-//   },
-// ];
+
 
 const areas = [
   {
@@ -106,18 +60,12 @@ export default function ServicesPage() {
     <main>
       <section className="bg-[#172b42] text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-          {/* <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
-            What We Cover
-          </p> */}
-
+      
           <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             Our Services
           </h1>
 
-          {/* <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300">
-            Depending on the requirement, we will help identify an appropriate
-            service area and the relevant professional support.
-          </p> */}
+          
         </div>
       </section>
 

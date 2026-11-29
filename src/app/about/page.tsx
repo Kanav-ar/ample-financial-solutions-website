@@ -41,45 +41,31 @@ export const metadata: Metadata = {
   },
 };
 
-const principles = [
-  {
-    icon: Handshake,
-    title: "Relevant professional support",
-    description:
-      "Help visitors identify the appropriate service area for their business requirement.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Clear engagement arrangements",
-    description:
-      "Clarify who is responsible for a service and the applicable engagement terms.",
-  },
-  {
-    icon: BriefcaseBusiness,
-    title: "Business-focused approach",
-    description:
-      "Organise enquiries around practical financial, restructuring, capital-market and taxation needs.",
-  },
-];
 
 const professionalNetwork = [
   {
     icon: Landmark,
     title: "Banking & Finance Professionals",
     description:
-      "Retired bankers and experienced professionals who can support relevant banking and corporate finance requirements.",
+      "Retired bankers and experienced professionals are empanelled to meet banking and finance requirements.",
   },
   {
     icon: Scale,
-    title: "IBC & NCLT Expertise",
+    title: "IBC & NCLT Consultants",
     description:
-      "Former NCLT members and relevant professionals who may support matters involving insolvency and restructuring, subject to the nature of the engagement.",
+      "Experienced IP professionals and ex-NCLT members, support and provide expert services to resolve insolvency issues under IBC.",
   },
   {
     icon: TrendingUp,
-    title: "Merchant Bankers",
+    title: "Merchant Bankers for IPO",
     description:
-      "Merchant bankers and relevant professionals who may assist with capital-market and fundraising-related requirements.",
+      "Established merchant bankers with experts in raising IPO and listing on stock exchange.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Accounting CA / CS firms",
+    description:
+      "Expert staff support filing with MCA, SEBI, IBBI Income Tax & GST Depts for compliance.",
   },
 ];
 
@@ -92,7 +78,7 @@ export default function AboutPage() {
             About Ample Financial Solutions
           </p> */}
 
-          <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
             Meet The Founder
           </h1>
 
@@ -242,12 +228,11 @@ export default function AboutPage() {
           <p className="mt-5 text-base leading-8 text-slate-600">
             Ample Financial Solutions is supported by a network of highly
             qualified and experienced professionals. Depending on the nature of
-            a requirement, relevant expertise may be identified to help
-            businesses explore their next steps.
+            a requirement, relevant expertise is identified to find solution.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {professionalNetwork.map((professional) => {
             const Icon = professional.icon;
 
