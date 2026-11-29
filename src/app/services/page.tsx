@@ -15,37 +15,40 @@ export const metadata: Metadata = {
     "Explore banking, SME exchange listing, IBC consultancy, taxation and compliance support areas offered through Ample Financial Solutions.",
 };
 
-
-
 const areas = [
   {
     title: "IBC Consultancy",
-    description:
-      "View / review application under sections 7/9/10 of IBC before admission into CIRP by NCLT, helping creditors in filing claims and their admission by RP, preparation of resolution plan by Resolution Applicant, negotiation with CoC for acceptance of resolution plan till final stage as successful resolution applicants. PIRP solution for MSMEs without promoters losing control of management under IBC.",
+    description: [
+      "View / review application under sections 7/9/10 of IBC before admission into CIRP by NCLT, helping creditors in filing claims and their admission by RP, preparation of resolution plan by Resolution Applicant, negotiation with CoC for acceptance of resolution plan till final stage as successful resolution applicants.", "PIRP solution for MSMEs without promoters losing control of management under IBC."
+    ],
     icon: Scale,
   },
   {
     title: "Banking Advisory",
-    description:
-    "Preparation of CMA data in consultation with client to arrange credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review with bankers on our panel.",
+    description: [
+      "Preparation of CMA data in consultation with client to arrange credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review with bankers on our panel.",
+    ],
     icon: Landmark,
   },
   {
     title: "IPO & Listing on SME Exchange",
-    description:
-    "Review eligibilty credentials of companies aiming to raise funds by listing on SME Exchange. Negotiation with merchant bankers on pricing of IPO eligible company and decide quantum/ size of IPO in consultation with client and merchant bankers.",
+    description: [
+      "Review eligibilty credentials of companies aiming to raise funds by listing on SME Exchange. Negotiation with merchant bankers on pricing of IPO eligible company and decide quantum/ size of IPO in consultation with client and merchant bankers.",
+    ],
     icon: ChartCandlestick,
   },
   {
     title: "Virtual CFO",
-    description:
+    description: [
       "We help in saving cost without sacrificing quality by assisting promoters & CEO both online and offline in overall financial management by deputing professional expert from our team at client's premises.",
+    ],
     icon: UserRoundPen,
   },
   {
     title: "Compliance",
-    description:
+    description: [
       "Ensuring and monitoring timely filing of returns / reports / financial statements with MCA, Income tax, GST Depts., SEBI, Stock Exchanges & IBBI, under Companies Act, IBC, and related laws / regulations for due compliance.",
+    ],
     icon: CheckLine,
   },
 ];
@@ -55,18 +58,13 @@ export default function ServicesPage() {
     <main>
       <section className="bg-[#172b42] text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-      
           <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             Our Services
           </h1>
-
-          
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-    
-
         <div className="grid gap-5 sm:grid-cols-2">
           {areas.map((area, index) => {
             const Icon = area.icon;
@@ -91,12 +89,14 @@ export default function ServicesPage() {
                 </h2>
 
                 <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
-                  {area.description}
+                  {area.description[0]}
+                  <br />
+                  {area.description?.[1]}
                 </p>
               </article>
             );
           })}
-        </div> 
+        </div>
 
         <div className="mt-10 rounded-2xl border border-slate-200 bg-[#f7f6f2] p-6 sm:p-8">
           <h3 className="text-lg font-semibold text-[#172b42]">
@@ -104,8 +104,8 @@ export default function ServicesPage() {
           </h3>
 
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            Financial approvals and listing decisions are taken as per
-            laws, regulations and guidelines of the authorities concerned.
+            Financial approvals and listing decisions are taken as per laws,
+            regulations and guidelines of the authorities concerned.
           </p>
 
           <Link

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how Ample Financial Solutions handles information submitted through its website and contact form.",
+    "Learn how IBC Banking Financial Solutions handles information submitted through its website and contact form.",
 };
 
 export default function PrivacyPolicyPage() {
