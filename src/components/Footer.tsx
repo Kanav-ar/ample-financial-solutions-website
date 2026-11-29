@@ -28,9 +28,9 @@ export default async function Footer() {
             </Link>
 
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-300">
-              A facilitation platform for businesses seeking support with bank
-              finance, insolvency and restructuring, capital markets, and
-              taxation.
+             Facilitation platform for businesses seeking support for bank
+              finance, insolvency issues, restructuring proposals, IPO on SME Exchange, and
+              compliance under various laws / regulations.
             </p>
           </div>
 
@@ -42,13 +42,13 @@ export default async function Footer() {
                 Home
               </Link>
 
-              <Link href="/about" className="hover:text-white">
-                About Us
-              </Link>
-
               <Link href="/services" className="hover:text-white">
                 Our Services
               </Link>
+              <Link href="/about" className="hover:text-white">
+                Management Team
+              </Link>
+
 
               <Link
                 href="/contact"

@@ -42,7 +42,7 @@ export default function Navbar() {
               Ample Financial Solutions
             </span>
             <span className="block text-[10px] tracking-[0.19em] text-slate-500">
-              BUSINESS &amp; PROFESSIONAL ADVISORY
+              
             </span>
           </span>
         </Link>
