@@ -13,11 +13,11 @@ export default function ContactPage() {
     <main>
       <section className="bg-[#172b42] text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
             Contact IBC Banking Financial Solutions
           </p>
 
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             Tell us what your business needs.
           </h1>
 
@@ -38,8 +38,8 @@ export default function ContactPage() {
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              A brief description is enough for the initial enquiry.
-              Please do not include confidential financial statements,
+              A brief description of your business is enough for the initial enquiry.
+              Please share your financials as per your public domain,
               identity documents, account details or other sensitive
               records in this form.
             </p>

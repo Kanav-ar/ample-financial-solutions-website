@@ -74,9 +74,9 @@ export default function AboutPage() {
     <main>
       <section className="bg-[#172b42] text-white">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:py-24 lg:px-8">
-          {/* <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
-            About Ample Financial Solutions
-          </p> */}
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
+            Management Team
+          </p>
 
           <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
             Meet The Founder
