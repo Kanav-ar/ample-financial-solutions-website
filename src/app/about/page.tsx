@@ -231,7 +231,7 @@ export default function AboutPage() {
           </h2>
 
           <p className="mt-5 text-base leading-8 text-slate-600">
-            Ample Financial Solutions is supported by a network of highly
+            IBC Financial Solutions is supported by a network of highly
             qualified and experienced professionals. Depending on the nature of
             a requirement, relevant expertise is identified to find solution.
           </p>
