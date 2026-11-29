@@ -71,7 +71,7 @@ export default function Navbar() {
               </span>
 
               <span className="block text-xs leading-4 tracking-[0.08em] text-slate-500 ">
-                IBC, Banking Advisory & Financial consultancy
+                Platform for IBC and Financial Consultancy{" "}
               </span>
             </span>
           </Link>
