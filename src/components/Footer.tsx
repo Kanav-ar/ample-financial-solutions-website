@@ -28,9 +28,8 @@ export default async function Footer() {
             </Link>
 
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-300">
-             Platform for businesses seeking support for bank
-              finance, insolvency issues, restructuring proposals, IPO on SME Exchange, and
-              compliance under various laws / regulations.
+              Platform for solutions on insolvency issues, restructuring
+              proposals via PIRP and raising finance from banks & by IPO.
             </p>
           </div>
 
@@ -49,7 +48,6 @@ export default async function Footer() {
                 Management Team
               </Link>
 
-
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 hover:text-white"
@@ -63,16 +61,15 @@ export default async function Footer() {
 
         <div className="mt-10 border-t border-white/15 pt-6 text-xs leading-6 text-slate-400">
           <p className="text-xs leading-6 text-slate-400">
-           <b>*Disclaimer*</b> IBC Banking Financial Solutions is intended to facilitate enquiries for
-            relevant professional services. Where applicable, services are
-            undertaken by the relevant provider under a separate engagement. No
-            outcome, including loan approval, fundraising or insolvency
-            resolution, is guaranteed.
+            <b>*Disclaimer*</b> IBC Banking Financial Solutions is intended to
+            facilitate enquiries for relevant professional services. Where
+            applicable, services are undertaken by the relevant provider under a
+            separate engagement. No outcome, including loan approval,
+            fundraising or insolvency resolution, is guaranteed.
           </p>
 
           <p className="mt-4">
-            © {currentYear} IBC Financial Solutions. All rights
-            reserved.
+            © {currentYear} IBC Financial Solutions. All rights reserved.
           </p>
         </div>
       </div>

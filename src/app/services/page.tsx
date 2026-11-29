@@ -21,7 +21,7 @@ const areas = [
   {
     title: "IBC Consultancy",
     description:
-      "View / review application under sections 7/9/10 of IBC before admission into CIRP by NCLT, helping creditors in filing claims and their admission by RP, preparation of resolution plan by Resolution Applicant, negotiation with CoC for acceptance of resolution plan till stage successful as resolution applicant. PIRP solution for MSMEs without promoters losing control of management under IBC.",
+      "View / review application under sections 7/9/10 of IBC before admission into CIRP by NCLT, helping creditors in filing claims and their admission by RP, preparation of resolution plan by Resolution Applicant, negotiation with CoC for acceptance of resolution plan till final stage as successful resolution applicants. PIRP solution for MSMEs without promoters losing control of management under IBC.",
     icon: Scale,
   },
   {
@@ -33,7 +33,7 @@ const areas = [
   {
     title: "IPO & Listing on SME Exchange",
     description:
-    "Review eligibilty credentials of companies aiming to raise funds by listing on SME Exchange. Negotiation with merchant bankers on pricing of share eligible company and decide quantum/ size of IPO in consultation with client and merchant bankers.",
+    "Review eligibilty credentials of companies aiming to raise funds by listing on SME Exchange. Negotiation with merchant bankers on pricing of IPO eligible company and decide quantum/ size of IPO in consultation with client and merchant bankers.",
     icon: ChartCandlestick,
   },
   {
@@ -45,7 +45,7 @@ const areas = [
   {
     title: "Compliance",
     description:
-      "Ensuring and monitoring timely filing returns / reports / financial statements with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations for due compliance.",
+      "Ensuring and monitoring timely filing of returns / reports / financial statements with MCA, Income tax, GST Depts., SEBI, Stock Exchanges & IBBI, under Companies Act, IBC, and related laws / regulations for due compliance.",
     icon: CheckLine,
   },
 ];
@@ -105,7 +105,7 @@ export default function ServicesPage() {
 
           <p className="mt-3 text-sm leading-7 text-slate-600">
             Financial approvals and listing decisions are taken as per
-            laws, regulations and guild lines of the authorities concerned.
+            laws, regulations and guidelines of the authorities concerned.
           </p>
 
           <Link

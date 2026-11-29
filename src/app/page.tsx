@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Explore banking and credit advisory, IBC and NCLT consultancy, " +
       "capital markets, fundraising, and taxation services from " +
-      "Ample Financial Solutions.",
+      "IBC Banking Financial Solutions.",
   },
 
   twitter: {
@@ -41,36 +41,36 @@ const areas = [
   {
     title: "IBC Consultancy",
     description: [
-      "Before admission by NCLT by applicants under sections 7/9/10 of IBC, claim submission by creditors & resolution plans by Resolution Applicants",
-      "PIRP solution for MSMEs without promoters losing control of management under IBC",
+      "Issues before admission of application by NCLT under sections 7/9/10 of IBC, claim submission by creditors & resolution plans by Resolution Applicants.",
+      "PIRP solution for MSMEs without promoters losing control of management under IBC.",
     ],
     icon: Scale,
   },
   {
     title: "Banking Advisory",
     description: [
-      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported with pre-approved review with bankers on our panel",
+      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported with pre-approved review by bankers on our panel.",
     ],
     icon: Landmark,
   },
   {
     title: "IPO & Listing on SME Exchange",
     description: [
-      "Credentials of companies raising IPO appraised by experts in merchant banking before launching and marketing IPO at minimum expense",
+      "Credentials of companies raising IPO appraised by experts in merchant banking before launching and marketing IPO at minimum expense.",
     ],
     icon: ChartCandlestick,
   },
   {
     title: "Virtual CFO",
     description: [
-      "We help in saving cost without sacrificing quality by assisting promoters & CEO both online and offline in overall financial management",
+      "We help in saving cost without sacrificing quality by assisting promoters & CEO both online and offline in overall financial management.",
     ],
     icon: UserRoundPen,
   },
   {
     title: "Compliance",
     description: [
-      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations for due compliance",
+      "Filing with MCA, Income tax, GST Depts., SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations for due compliance.",
     ],
     icon: CheckLine,
   },
