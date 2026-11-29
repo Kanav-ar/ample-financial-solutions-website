@@ -41,7 +41,6 @@ export const metadata: Metadata = {
   },
 };
 
-
 const professionalNetwork = [
   {
     icon: Landmark,
@@ -180,26 +179,32 @@ export default function AboutPage() {
                 CA Naresh Kumar Munjal
               </h3>
 
-              <p className="mt-3 text-lg font-medium text-slate-600">
+              {/* <p className="mt-3 text-lg font-medium text-slate-600">
                 Chartered Accountant | Company Secretary | Insolvency
                 Professional
-              </p>
+              </p> */}
 
               <div className="mt-6 h-px w-20 bg-[#c8a66b]" />
 
               <div className="mt-6 space-y-5 text-base leading-8 text-slate-600">
                 <p>
-                  Chartered Accountant Company Secretary and registered as
-                  Insolvency Professional with IBBI. He brings 45 years of
-                  experience in financial management including as CFO/Director
-                  Finance & Company Secretary of reputed listed companies and as
-                  Insolvency Professional for last over 9 years appointed as
-                  IRP/ RP of ten companies by leading banks including SBI, PNB,
-                  Bank of India ICICI Bank, Yes Bank, Indusind Bank and NBFCs.
+                  The Founder CA Naresh Kumar Munjanl is Chartered Accountant,
+                  Company Secretary and registered as Insolvency Professional
+                  with IBBI. He brings over 45 years of experience in financial
+                  management including as CFO/Director Finance & Company
+                  Secretary of reputed listed companies and as Insolvency
+                  Professional for last over 9 years appointed by NCLT as IRP/
+                  RP of more than ten companies through leading banks namely
+                  SBI, PNB, Punjab & Sindh Bank, Bank of India ICICI Bank, Yes
+                  Bank, Indusind Bank and NBFCs.
                 </p>
 
                 <p>
-                  As leader, Mr Munjal enjoys support of senior bankers, merchant bankers, IPE with experienced IPs, legal professionals including Ex- NCLT Members and established accounting firms to address taxation and handle compliance under various laws and regulations.
+                  As leader, Mr Munjal enjoys support of senior bankers,
+                  merchant bankers, IPE having experienced IPs, legal
+                  professionals including Ex-NCLT Members and established
+                  accounting firms to address taxation and handle compliance
+                  under various laws and regulations.
                 </p>
               </div>
 
