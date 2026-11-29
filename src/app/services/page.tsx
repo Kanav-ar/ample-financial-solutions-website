@@ -67,25 +67,25 @@ const areas = [
   {
     title: "Virtual CFO",
     description:
-      "We help in saving cost without sacrificing quality, avoid huge salary payout of full time CFO by assisting promoters & CEO both online and offline in overall financial management",
+      "We help in saving cost without sacrificing quality, avoid huge salary payout of full time CFO by assisting promoters & CEO both online and offline in overall financial management by deputing professional expert from our team at client's premises.",
     icon: UserRoundPen,
   },
   {
     title: "IBC Consultancy",
     description:
-      "Before admission by NCLT during CIRP period for applicants, claims submissions by creditors, preparation and negotiation of resolution plans for RAs till successful as Resolution Applicant",
+      "View / review application under sections 7/9/10 of IBC before admission into CIRP by NCLT, helping creditors in filing claims and their admission by RP, preparation of resolution plan by Resolution Applicant, negotiation with CoC for acceptance of resolution plan till stage successful as resolution applicant.",
     icon: Scale,
   },
   {
     title: "Banking",
     description:
-      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review by bankers on our panel",
+      "Preparation of CMA data in consultation with client to arrange credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review with bankers on our panel.",
     icon: Landmark,
   },
   {
     title: "IPO & Listing on SME Exchange",
     description:
-      "Credentials of companies raising IPO appraised by experts in merchant banking before launching and marketing IPO at minimum expense",
+      "Review eligibilty credentials of companies aiming to raise funds by listing on SME Exchange. Negotiation with merchant bankers on pricing of share eligible company and decide quantum/ size of IPO in consultation with client and merchant bankers.",
     icon: ChartCandlestick,
   },
   // {
@@ -96,7 +96,7 @@ const areas = [
   {
     title: "Compliance",
     description:
-      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations for due compliance",
+      "Ensuring and monitoring timely filing returns / reports / financial statements with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations for due compliance",
     icon: CheckLine,
   },
 ];
