@@ -122,20 +122,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-        {/* <div className="mb-10 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b40]">
-            What We Cover
-          </p>
-
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#172b42] sm:text-4xl">
-            Service areas
-          </h2>
-
-          <p className="mt-4 text-base leading-7 text-slate-600">
-            Depending on the requirement, we will help identify an appropriate
-            service area and the relevant professional support.
-          </p>
-        </div> */}
+    
 
         <div className="grid gap-5 sm:grid-cols-2">
           {areas.map((area, index) => {
@@ -174,7 +161,7 @@ export default function ServicesPage() {
           </h3>
 
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            Outcomes financial approvals and listing decisions are taken as per
+            Financial approvals and listing decisions are taken as per
             laws, regulations and guild lines of the authorities concerned.
           </p>
 
