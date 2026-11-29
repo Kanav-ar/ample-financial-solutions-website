@@ -71,7 +71,7 @@ export default function Navbar() {
               </span>
 
               <span className="block text-xs leading-4 tracking-[0.08em] text-slate-500 ">
-               Platform for Virtual CFO, Raising Finance from Banks & IPO, Addressing Insolvency Issues
+                IBC Consultancy, Banking Advisory & IPO Listing
               </span>
             </span>
           </Link>
