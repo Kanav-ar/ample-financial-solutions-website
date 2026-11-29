@@ -41,7 +41,7 @@ const areas = [
   {
     title: "IBC Consultancy",
     description: [
-      "Before admission by NCLT by applicants under sections 7/9/10 of IBC, claim submission by creditors & resolution plans by Resolution Applicants.",
+      "Before admission by NCLT by applicants under sections 7/9/10 of IBC, claim submission by creditors & resolution plans by Resolution Applicants",
       "PIRP solution for MSMEs without promoters losing control of management under IBC",
     ],
     icon: Scale,

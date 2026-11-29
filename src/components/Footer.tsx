@@ -23,7 +23,7 @@ export default async function Footer() {
               </span>
 
               <span className="text-lg font-semibold">
-                Ample Financial Solutions
+                IBC Banking Financial Solutions
               </span>
             </Link>
 
@@ -63,7 +63,7 @@ export default async function Footer() {
 
         <div className="mt-10 border-t border-white/15 pt-6 text-xs leading-6 text-slate-400">
           <p className="text-xs leading-6 text-slate-400">
-           <b>*Disclaimer*</b> Ample Financial Solutions is intended to facilitate enquiries for
+           <b>*Disclaimer*</b> IBC Banking Financial Solutions is intended to facilitate enquiries for
             relevant professional services. Where applicable, services are
             undertaken by the relevant provider under a separate engagement. No
             outcome, including loan approval, fundraising or insolvency
@@ -71,7 +71,7 @@ export default async function Footer() {
           </p>
 
           <p className="mt-4">
-            © {currentYear} Ample Financial Solutions. All rights
+            © {currentYear} IBC Financial Solutions. All rights
             reserved.
           </p>
         </div>

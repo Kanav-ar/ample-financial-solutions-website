@@ -67,11 +67,11 @@ export default function Navbar() {
 
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold tracking-tight text-[#172b42] sm:text-base">
-                Ample Financial Solutions
+                IBC Banking Financial Solutions
               </span>
 
               <span className="block text-xs leading-4 tracking-[0.08em] text-slate-500 ">
-                IBC Consultancy, Banking Advisory & IPO Listing
+                IBC, Banking Advisory & Financial consultancy
               </span>
             </span>
           </Link>

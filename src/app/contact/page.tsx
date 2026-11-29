@@ -14,7 +14,7 @@ export default function ContactPage() {
       <section className="bg-[#172b42] text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
-            Contact Ample Financial Solutions
+            Contact IBC Banking Financial Solutions
           </p>
 
           <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
