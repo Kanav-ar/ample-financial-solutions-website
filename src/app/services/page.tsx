@@ -79,7 +79,7 @@ const areas = [
   {
     title: "Banking",
     description:
-      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review by bankers on out panel",
+      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported by pre-approved review by bankers on our panel",
     icon: Landmark,
   },
   {
@@ -96,7 +96,7 @@ const areas = [
   {
     title: "Compliance",
     description:
-      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations",
+      "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations for due compliance",
     icon: CheckLine,
   },
 ];

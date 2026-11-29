@@ -41,7 +41,7 @@ const areas = [
   {
     title: "Virtual CFO",
     description:
-      "We help in saving cost without sacrificing quality huge salary payout of full time CFO by assisting promoters assist promoters & CEO  both online and offline in overall financial management",
+      "We help in saving cost without sacrificing quality, avoid huge salary payout of full time CFO by assisting promoters & CEO both online and offline in overall financial management",
     icon: UserRoundPen,
   },
   {
