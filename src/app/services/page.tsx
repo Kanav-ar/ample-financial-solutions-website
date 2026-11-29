@@ -96,7 +96,7 @@ const areas = [
   {
     title: "Compliance",
     description:
-      "Ensuring and monitoring timely filing returns / reports / financial statements with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations for due compliance",
+      "Ensuring and monitoring timely filing returns / reports / financial statements with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations for due compliance.",
     icon: CheckLine,
   },
 ];
