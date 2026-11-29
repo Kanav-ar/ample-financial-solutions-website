@@ -21,13 +21,13 @@ const areas = [
   {
     title: "Virtual CFO",
     description:
-      "We help in saving cost without sacrificing quality, avoid huge salary payout of full time CFO by assisting promoters & CEO both online and offline in overall financial management by deputing professional expert from our team at client's premises.",
+      "We help in saving cost without sacrificing quality by assisting promoters & CEO both online and offline in overall financial management by deputing professional expert from our team at client's premises.",
     icon: UserRoundPen,
   },
   {
     title: "IBC Consultancy",
     description:
-      "View / review application under sections 7/9/10 of IBC before admission into CIRP by NCLT, helping creditors in filing claims and their admission by RP, preparation of resolution plan by Resolution Applicant, negotiation with CoC for acceptance of resolution plan till stage successful as resolution applicant.",
+      "View / review application under sections 7/9/10 of IBC before admission into CIRP by NCLT, helping creditors in filing claims and their admission by RP, preparation of resolution plan by Resolution Applicant, negotiation with CoC for acceptance of resolution plan till stage successful as resolution applicant. PIRP solution for MSMEs without promoters losing control of management under IBC.",
     icon: Scale,
   },
   {

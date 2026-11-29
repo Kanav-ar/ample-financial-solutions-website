@@ -39,28 +39,28 @@ export const metadata: Metadata = {
 
 const areas = [
   {
-    title: "Virtual CFO",
+    title: "IBC Consultancy",
     description:
-      "We help in saving cost without sacrificing quality by assisting promoters & CEO both online and offline in overall financial management",
-    icon: UserRoundPen,
+      "Before admission by NCLT during CIRP period by applicants under sections 7/9/10, claim submission by creditors & resolution plans by Resolution Applicants. PIRP solution for MSMEs without promoters losing control of management under IBC",
+    icon: Scale,
   },
   {
     title: "Banking",
     description:
-      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported with pre-approved review with bankers on our panel",
+    "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported with pre-approved review with bankers on our panel",
     icon: Landmark,
   },
   {
     title: "IPO & Listing on SME Exchange",
     description:
-      "Credentials of companies raising IPO appraised by experts in merchant banking before launching and marketing IPO at minimum expense",
+    "Credentials of companies raising IPO appraised by experts in merchant banking before launching and marketing IPO at minimum expense",
     icon: ChartCandlestick,
   },
   {
-    title: "IBC Consultancy",
+    title: "Virtual CFO",
     description:
-      "Before admission by NCLT during CIRP period for applicants, claims submissions by creditors, preparation and negotiation of resolution plans with CoC for RAs till successful as Resolution Applicant",
-    icon: Scale,
+      "We help in saving cost without sacrificing quality by assisting promoters & CEO both online and offline in overall financial management",
+    icon: UserRoundPen,
   },
   {
     title: "Compliance",
@@ -87,7 +87,7 @@ export default function HomePage() {
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
               Single point window to raise funds by debt from banks and equity
-              by IPO. Address insolvency issues under IBC
+              by IPO. Address insolvency issues under IBC.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4 lg:mt-10">
@@ -104,7 +104,7 @@ export default function HomePage() {
 
           <div className="min-w-0 self-center rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-sm sm:p-6 lg:p-7">
             <p className="text-base font-bold uppercase tracking-[0.16em] text-[#e3c797] sm:text-lg">
-              Our expertise as CFO & RP
+              Our expertise
             </p>
 
             <div className="mt-4 divide-y divide-white/10">
