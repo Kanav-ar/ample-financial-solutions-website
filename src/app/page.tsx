@@ -40,32 +40,38 @@ export const metadata: Metadata = {
 const areas = [
   {
     title: "IBC Consultancy",
-    description:
-      "Before admission by NCLT during CIRP period by applicants under sections 7/9/10, claim submission by creditors & resolution plans by Resolution Applicants. PIRP solution for MSMEs without promoters losing control of management under IBC",
+    description: [
+      "Before admission by NCLT by applicants under sections 7/9/10 of IBC, claim submission by creditors & resolution plans by Resolution Applicants.",
+      "PIRP solution for MSMEs without promoters losing control of management under IBC",
+    ],
     icon: Scale,
   },
   {
     title: "Banking Advisory",
-    description:
-    "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported with pre-approved review with bankers on our panel",
+    description: [
+      "Credit facilities and loans within schedule timelines. We facilitate in getting best / competitive rates duly supported with pre-approved review with bankers on our panel",
+    ],
     icon: Landmark,
   },
   {
     title: "IPO & Listing on SME Exchange",
-    description:
-    "Credentials of companies raising IPO appraised by experts in merchant banking before launching and marketing IPO at minimum expense",
+    description: [
+      "Credentials of companies raising IPO appraised by experts in merchant banking before launching and marketing IPO at minimum expense",
+    ],
     icon: ChartCandlestick,
   },
   {
     title: "Virtual CFO",
-    description:
+    description: [
       "We help in saving cost without sacrificing quality by assisting promoters & CEO both online and offline in overall financial management",
+    ],
     icon: UserRoundPen,
   },
   {
     title: "Compliance",
-    description:
+    description: [
       "Filing with MCA, Income tax, GST, Depts, SEBI, Stock Exchanges, IBBI, under Companies Act, IBC, and related laws / regulations for due compliance",
+    ],
     icon: CheckLine,
   },
 ];
@@ -79,7 +85,6 @@ export default function HomePage() {
 
         <div className="relative mx-auto grid max-w-7xl items-stretch gap-10 px-5 py-16 sm:gap-12 sm:py-20 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-20">
           <div className="flex flex-col justify-center lg:py-8">
-
             <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Financial Decisions & Insolvency Resolutions - Connect with Right
               Professionals
@@ -98,7 +103,6 @@ export default function HomePage() {
                 Explore Our Services
                 <ArrowRight size={17} />
               </Link>
-
             </div>
           </div>
 
@@ -126,7 +130,9 @@ export default function HomePage() {
                       </p>
 
                       <p className="mt-1 text-xs leading-5 text-slate-400 sm:text-sm">
-                        {service.description}
+                        {service.description[0]}
+                        <br />
+                        {service.description?.[1]}
                       </p>
                     </div>
                   </div>
