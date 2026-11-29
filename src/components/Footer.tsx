@@ -28,7 +28,7 @@ export default async function Footer() {
             </Link>
 
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-300">
-             Facilitation platform for businesses seeking support for bank
+             Platform for businesses seeking support for bank
               finance, insolvency issues, restructuring proposals, IPO on SME Exchange, and
               compliance under various laws / regulations.
             </p>

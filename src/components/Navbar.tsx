@@ -70,7 +70,7 @@ export default function Navbar() {
                 Ample Financial Solutions
               </span>
 
-              <span className="block text-[9px] leading-4 tracking-[0.08em] text-slate-500 sm:text-[10px]">
+              <span className="block text-xs leading-4 tracking-[0.08em] text-slate-500 ">
                Platform for Virtual CFO, Raising Finance from Banks & IPO, Addressing Insolvency Issues
               </span>
             </span>
