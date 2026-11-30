@@ -136,7 +136,7 @@ export default function AboutPage() {
                   Secretary of reputed listed companies and as Insolvency
                   Professional for last over 9 years appointed by NCLT as IRP/
                   RP of more than ten companies through leading banks namely
-                  SBI, PNB, Punjab & Sindh Bank, Bank of India ICICI Bank, Yes
+                  SBI, PNB, Punjab & Sindh Bank, Bank of India, ICICI Bank, Yes
                   Bank, Indusind Bank and NBFCs.
                 </p>
 
