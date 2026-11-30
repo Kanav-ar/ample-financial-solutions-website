@@ -33,7 +33,7 @@ const areas = [
   {
     title: "IPO & Listing on SME Exchange",
     description: [
-      "Review eligibilty credentials of companies aiming to raise funds by listing on SME Exchange. Negotiation with merchant bankers on pricing of IPO eligible company and decide quantum/ size of IPO in consultation with client and merchant bankers.",
+      "Review eligibility credentials of companies aiming to raise funds by listing on SME Exchange. Negotiation with merchant bankers on pricing of IPO eligible company and decide quantum/ size of IPO in consultation with client and merchant bankers.",
     ],
     icon: ChartCandlestick,
   },
