@@ -129,7 +129,7 @@ export default function AboutPage() {
 
               <div className="mt-6 space-y-5 text-base leading-8 text-slate-600">
                 <p>
-                  The Founder CA Naresh Kumar Munjanl is Chartered Accountant,
+                  The Founder CA Naresh Kumar Munjal is Chartered Accountant,
                   Company Secretary and registered as Insolvency Professional
                   with IBBI. He brings over 45 years of experience in financial
                   management including as CFO/Director Finance & Company
