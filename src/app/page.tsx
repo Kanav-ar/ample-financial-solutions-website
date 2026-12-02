@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: "Business & Financial Advisory Services",
     description:
       "Explore business finance, insolvency consultancy, capital markets, " +
-      "and taxation advisory through Ample Financial Solutions.",
+      "and taxation advisory through IBC Banking Financial Solutions.",
   },
 };
 

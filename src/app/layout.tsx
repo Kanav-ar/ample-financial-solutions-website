@@ -6,7 +6,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const siteName = "Ample Financial Solutions";
+const siteName = "IBC Banking Financial Solutions";
 
 const siteDescription =
   "Business and professional advisory services across credit and banking, " +
