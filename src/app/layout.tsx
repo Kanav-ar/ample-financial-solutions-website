@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const siteName = "IBC Banking Financial Solutions";
-
+ 
 const siteDescription =
   "Business and professional advisory services across credit and banking, " +
   "IBC and NCLT consultancy, capital markets and fundraising, taxation, " +
