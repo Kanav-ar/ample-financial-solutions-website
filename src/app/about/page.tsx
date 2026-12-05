@@ -105,11 +105,7 @@ export default function AboutPage() {
 
               <div className="mt-6">
                 <p className="text-base leading-8 text-slate-600">
-                  Mr Naresh Kumar Munjal brings extensive experience in
-                  corporate finance, financial management, capital markets and
-                  insolvency resolution. His professional journey includes
-                  leadership roles, fundraising assignments and insolvency
-                  appointments across multiple industries.
+                  CA Naresh Kumar Munjal, Chartered Accountant, Company Secretary and registered as Insolvency Professional with IBBI. He brings 45 years of experience in financial management including as CFO/Director Finance & Company Secretary of reputed listed companies and as Insolvency Professional for last over 9 years appointed as IRP/ RP of ten companies by leading banks including SBI, PNB, Bank of India ICICI Bank, Yes Bank, Indusind Bank and NBFCs
                 </p>
 
                 <ul className="mt-6 list-disc space-y-5 pl-5 text-base leading-8 text-slate-600 marker:text-[#a47b40]">
