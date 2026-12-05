@@ -1,22 +1,18 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowRight, LoaderCircle, X } from "lucide-react";
 
 type FormValues = {
   name: string;
-  email: string;
-  company: string;
   phone: string;
   service: string;
-  message: string;
-  introduction: string;
-  privacyConsent: boolean;
   website: string;
 };
 
-type FieldName = keyof FormValues;
+type FieldName = "name" | "phone" | "service";
 type FormErrors = Partial<Record<FieldName, string>>;
 type FormStatus = "idle" | "submitting";
 
@@ -28,13 +24,8 @@ type Toast = {
 
 const initialValues: FormValues = {
   name: "",
-  email: "",
-  company: "",
   phone: "",
   service: "",
-  message: "",
-  introduction: "",
-  privacyConsent: false,
   website: "",
 };
 
@@ -43,6 +34,7 @@ const serviceOptions = [
   { value: "ibc-nclt", label: "IBC & NCLT Consultancy" },
   { value: "capital-markets", label: "Capital Markets & Fundraising" },
   { value: "taxation", label: "Direct & Indirect Taxation" },
+  { value: "compliance", label: "Compliance & Regulatory Advisory" },
   { value: "general", label: "General Enquiry" },
 ];
 
@@ -63,27 +55,19 @@ function validateField(
       return undefined;
     }
 
-    case "email": {
-      const value = values.email.trim();
-      if (!value) return "Please enter your email address.";
-      if (value.length > 254) return "Your email address is too long.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-        return "Please enter a valid email address.";
-      }
-      return undefined;
-    }
+    case "phone": {
+      const value = values.phone.trim();
+      const digits = value.replace(/\D/g, "");
 
-    case "company":
-      if (values.company.length > 120) {
-        return "Company name cannot exceed 120 characters.";
+      if (!value) return "Please enter your phone number.";
+      if (!/^[+\d().\s-]+$/.test(value) || digits.length < 7 || digits.length > 15) {
+        return "Please enter a valid phone number, including your country code if needed.";
       }
-      return undefined;
-
-    case "phone":
-      if (values.phone.length > 30) {
+      if (value.length > 30) {
         return "Phone number cannot exceed 30 characters.";
       }
       return undefined;
+    }
 
     case "service":
       if (!values.service) return "Please select a service.";
@@ -91,45 +75,11 @@ function validateField(
         return "Please select a valid service.";
       }
       return undefined;
-
-    case "message": {
-      const value = values.message.trim();
-      if (!value) return "Please describe your requirement.";
-      if (value.length < 10) return "Please enter at least 10 characters.";
-      if (value.length > 3000) {
-        return "Your message cannot exceed 3000 characters.";
-      }
-      return undefined;
-    }
-
-    case "introduction":
-      const value = values.introduction.trim();
-      if (value.length > 1000)
-        return "Introduction cannot exceed 1000 characters.";
-      break;
-
-    case "privacyConsent":
-      return values.privacyConsent
-        ? undefined
-        : "Please acknowledge the information-use notice.";
-
-    case "website":
-      return undefined;
   }
 }
 
 function validateForm(values: FormValues): FormErrors {
-  const fields: FieldName[] = [
-    "name",
-    "email",
-    "company",
-    "phone",
-    "service",
-    "message",
-    "introduction",
-    "privacyConsent",
-  ];
-
+  const fields: FieldName[] = ["name", "phone", "service"];
   const errors: FormErrors = {};
 
   for (const field of fields) {
@@ -148,6 +98,11 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [toast, setToast] = useState<Toast | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -163,7 +118,10 @@ export default function ContactForm() {
     setToast({ type, message, id: Date.now() });
   }
 
-  function updateField<K extends FieldName>(field: K, value: FormValues[K]) {
+  function updateField<K extends keyof FormValues>(
+    field: K,
+    value: FormValues[K],
+  ) {
     setValues((current) => ({ ...current, [field]: value }));
   }
 
@@ -172,8 +130,8 @@ export default function ContactForm() {
   }
 
   const currentErrors = validateForm(values);
-  const isFormValid = Object.keys(currentErrors).length === 0;
-  const canSubmit = isFormValid && status !== "submitting";
+  const canSubmit =
+    Object.keys(currentErrors).length === 0 && status !== "submitting";
 
   const inputClassName =
     "mt-2 w-full rounded-lg border bg-white px-4 py-3 text-sm text-[#172b42] outline-none transition focus:ring-2 disabled:cursor-wait disabled:bg-slate-100";
@@ -212,12 +170,10 @@ export default function ContactForm() {
     const submittedValues: FormValues = {
       ...values,
       name: values.name.trim(),
-      email: values.email.trim(),
-      company: values.company.trim(),
       phone: values.phone.trim(),
       service: values.service.trim(),
-      message: values.message.trim(),
     };
+
     setValues(submittedValues);
 
     const validationErrors = validateForm(submittedValues);
@@ -238,7 +194,6 @@ export default function ContactForm() {
         body: JSON.stringify(submittedValues),
       });
 
-      // Some error responses may not contain valid JSON.
       const result = (await response.json().catch(() => ({}))) as {
         message?: unknown;
         error?: unknown;
@@ -264,7 +219,8 @@ export default function ContactForm() {
 
       showToast(
         "success",
-        serverMessage ?? "Your enquiry has been submitted successfully.",
+        serverMessage ??
+          "Your enquiry has been submitted successfully. Thank you.",
       );
     } catch (error) {
       showToast(
@@ -282,52 +238,53 @@ export default function ContactForm() {
 
   return (
     <>
-      {toast && (
-        <div
-          className="fixed left-1/2 top-6 z-[100] w-[calc(100%-2rem)] max-w-md -translate-x-1/2"
-          role={toast.type === "error" ? "alert" : "status"}
-          aria-live={toast.type === "error" ? "assertive" : "polite"}
-        >
-          <div
-            className={`flex items-start gap-3 rounded-xl border p-4 shadow-xl ${
-              toast.type === "success"
-                ? "border-emerald-200 bg-white text-emerald-950"
-                : "border-red-200 bg-white text-red-950"
-            }`}
-          >
-            <span
-              className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg font-bold ${
+      {mounted &&
+        toast &&
+        createPortal(
+          <div className="pointer-events-none fixed inset-x-0 top-6 z-[10000] flex justify-center px-4">
+            <div
+              className={`pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl border p-4 shadow-xl ${
                 toast.type === "success"
-                  ? "bg-emerald-100 text-emerald-700"
-                  : "bg-red-100 text-red-700"
+                  ? "border-emerald-200 bg-white text-emerald-950"
+                  : "border-red-200 bg-white text-red-950"
               }`}
-              aria-hidden="true"
+              role={toast.type === "error" ? "alert" : "status"}
+              aria-live={toast.type === "error" ? "assertive" : "polite"}
             >
-              {toast.type === "success" ? "✓" : "!"}
-            </span>
+              <span
+                className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg font-bold ${
+                  toast.type === "success"
+                    ? "bg-emerald-100 text-emerald-700"
+                    : "bg-red-100 text-red-700"
+                }`}
+                aria-hidden="true"
+              >
+                {toast.type === "success" ? "✓" : "!"}
+              </span>
 
-            <div className="min-w-0 flex-1">
-              <p className="font-semibold">
-                {toast.type === "success"
-                  ? "Enquiry submitted"
-                  : "Unable to submit"}
-              </p>
-              <p className="mt-1 break-words text-sm leading-6 text-slate-600">
-                {toast.message}
-              </p>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">
+                  {toast.type === "success"
+                    ? "Enquiry submitted"
+                    : "Unable to submit"}
+                </p>
+                <p className="mt-1 break-words text-sm leading-6 text-slate-600">
+                  {toast.message}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setToast(null)}
+                className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                aria-label="Dismiss notification"
+              >
+                <X size={18} />
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-              aria-label="Dismiss notification"
-            >
-              <X size={18} />
-            </button>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
 
       <form
         onSubmit={handleSubmit}
@@ -336,15 +293,13 @@ export default function ContactForm() {
       >
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label
-              htmlFor="name"
-              className="text-sm font-medium text-[#172b42]"
-            >
+            <label htmlFor="name" className="text-sm font-medium text-[#172b42]">
               Full name <span aria-hidden="true">*</span>
             </label>
             <input
               id="name"
               name="name"
+              type="text"
               value={values.name}
               onChange={(event) => updateField("name", event.target.value)}
               onBlur={() => markTouched("name")}
@@ -352,14 +307,8 @@ export default function ContactForm() {
               required
               maxLength={100}
               autoComplete="name"
-              aria-invalid={Boolean(
-                (touched.name || submitted) && currentErrors.name,
-              )}
-              aria-describedby={
-                currentErrors.name && (touched.name || submitted)
-                  ? "name-error"
-                  : undefined
-              }
+              aria-invalid={Boolean((touched.name || submitted) && currentErrors.name)}
+              aria-describedby={currentErrors.name && (touched.name || submitted) ? "name-error" : undefined}
               className={fieldClass("name")}
               placeholder="Your full name"
             />
@@ -367,73 +316,8 @@ export default function ContactForm() {
           </div>
 
           <div>
-            <label
-              htmlFor="email"
-              className="text-sm font-medium text-[#172b42]"
-            >
-              Email address <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              value={values.email}
-              onChange={(event) => updateField("email", event.target.value)}
-              onBlur={() => markTouched("email")}
-              disabled={isSubmitting}
-              required
-              maxLength={254}
-              autoComplete="email"
-              aria-invalid={Boolean(
-                (touched.email || submitted) && currentErrors.email,
-              )}
-              aria-describedby={
-                currentErrors.email && (touched.email || submitted)
-                  ? "email-error"
-                  : undefined
-              }
-              className={fieldClass("email")}
-              placeholder="you@company.com"
-            />
-            {fieldError("email")}
-          </div>
-
-          <div>
-            <label
-              htmlFor="company"
-              className="text-sm font-medium text-[#172b42]"
-            >
-              Company name
-            </label>
-            <input
-              id="company"
-              name="company"
-              value={values.company}
-              onChange={(event) => updateField("company", event.target.value)}
-              onBlur={() => markTouched("company")}
-              disabled={isSubmitting}
-              maxLength={120}
-              autoComplete="organization"
-              aria-invalid={Boolean(
-                (touched.company || submitted) && currentErrors.company,
-              )}
-              aria-describedby={
-                currentErrors.company && (touched.company || submitted)
-                  ? "company-error"
-                  : undefined
-              }
-              className={fieldClass("company")}
-              placeholder="Your company"
-            />
-            {fieldError("company")}
-          </div>
-
-          <div>
-            <label
-              htmlFor="phone"
-              className="text-sm font-medium text-[#172b42]"
-            >
-              Phone number
+            <label htmlFor="phone" className="text-sm font-medium text-[#172b42]">
+              Phone number <span aria-hidden="true">*</span>
             </label>
             <input
               id="phone"
@@ -443,27 +327,20 @@ export default function ContactForm() {
               onChange={(event) => updateField("phone", event.target.value)}
               onBlur={() => markTouched("phone")}
               disabled={isSubmitting}
+              required
               maxLength={30}
               autoComplete="tel"
-              aria-invalid={Boolean(
-                (touched.phone || submitted) && currentErrors.phone,
-              )}
-              aria-describedby={
-                currentErrors.phone && (touched.phone || submitted)
-                  ? "phone-error"
-                  : undefined
-              }
+              inputMode="tel"
+              aria-invalid={Boolean((touched.phone || submitted) && currentErrors.phone)}
+              aria-describedby={currentErrors.phone && (touched.phone || submitted) ? "phone-error" : undefined}
               className={fieldClass("phone")}
-              placeholder="Your phone number"
+              placeholder="e.g. +91 98765 43210"
             />
             {fieldError("phone")}
           </div>
 
           <div className="sm:col-span-2">
-            <label
-              htmlFor="service"
-              className="text-sm font-medium text-[#172b42]"
-            >
+            <label htmlFor="service" className="text-sm font-medium text-[#172b42]">
               Service required <span aria-hidden="true">*</span>
             </label>
             <select
@@ -474,14 +351,8 @@ export default function ContactForm() {
               onBlur={() => markTouched("service")}
               disabled={isSubmitting}
               required
-              aria-invalid={Boolean(
-                (touched.service || submitted) && currentErrors.service,
-              )}
-              aria-describedby={
-                currentErrors.service && (touched.service || submitted)
-                  ? "service-error"
-                  : undefined
-              }
+              aria-invalid={Boolean((touched.service || submitted) && currentErrors.service)}
+              aria-describedby={currentErrors.service && (touched.service || submitted) ? "service-error" : undefined}
               className={fieldClass("service")}
             >
               <option value="">Select a service</option>
@@ -493,85 +364,9 @@ export default function ContactForm() {
             </select>
             {fieldError("service")}
           </div>
-
-          <div className="sm:col-span-2">
-            <div className="flex items-center justify-between gap-3">
-              <label
-                htmlFor="introduction"
-                className="text-sm font-medium text-[#172b42]"
-              >
-                Introduction
-                <span className="ml-1 text-slate-400"></span>
-              </label>
-
-              <span className="text-xs text-slate-500">
-                {values.introduction.length}/1000
-              </span>
-            </div>
-
-            <textarea
-              id="introduction"
-              name="introduction"
-              value={values.introduction}
-              onChange={(e) => updateField("introduction", e.target.value)}
-              onBlur={() => markTouched("introduction")}
-              maxLength={1000}
-              rows={4}
-              aria-invalid={Boolean(
-                (touched.introduction || submitted) &&
-                currentErrors.introduction,
-              )}
-              aria-describedby={
-                currentErrors.introduction &&
-                (touched.introduction || submitted)
-                  ? "introduction-error"
-                  : undefined
-              }
-              placeholder="Tell us briefly about yourself or your company, your business activities, and your background."
-              className={`${fieldClass("introduction")} resize-y`}
-            />
-
-            {fieldError("introduction")}
-          </div>
-
-          <div className="sm:col-span-2">
-            <div className="flex items-center justify-between gap-3">
-              <label
-                htmlFor="message"
-                className="text-sm font-medium text-[#172b42]"
-              >
-                How can we help? <span aria-hidden="true">*</span>
-              </label>
-              <span className="text-xs text-slate-500" aria-live="polite">
-                {values.message.length}/3000
-              </span>
-            </div>
-            <textarea
-              id="message"
-              name="message"
-              value={values.message}
-              onChange={(event) => updateField("message", event.target.value)}
-              onBlur={() => markTouched("message")}
-              disabled={isSubmitting}
-              required
-              minLength={10}
-              maxLength={3000}
-              rows={5}
-              aria-invalid={Boolean(
-                (touched.message || submitted) && currentErrors.message,
-              )}
-              aria-describedby={
-                currentErrors.message && (touched.message || submitted)
-                  ? "message-error"
-                  : undefined
-              }
-              placeholder="Briefly describe your requirement. Do not include confidential financial or identity documents."
-              className={`${fieldClass("message")} resize-y`}
-            />
-            {fieldError("message")}
-          </div>
         </div>
 
+        {/* Honeypot field: hidden from genuine visitors. */}
         <div
           aria-hidden="true"
           className="absolute -left-[9999px] h-px w-px overflow-hidden"
@@ -588,47 +383,16 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className="mt-5">
-          <label
-            htmlFor="privacyConsent"
-            className="flex items-start gap-3 text-sm leading-6 text-slate-600"
-          >
-            <input
-              id="privacyConsent"
-              name="privacyConsent"
-              type="checkbox"
-              checked={values.privacyConsent}
-              onChange={(event) =>
-                updateField("privacyConsent", event.target.checked)
-              }
-              onBlur={() => markTouched("privacyConsent")}
-              disabled={isSubmitting}
-              required
-              aria-invalid={Boolean(
-                (touched.privacyConsent || submitted) &&
-                currentErrors.privacyConsent,
-              )}
-              aria-describedby={
-                currentErrors.privacyConsent &&
-                (touched.privacyConsent || submitted)
-                  ? "privacyConsent-error"
-                  : undefined
-              }
-              className="mt-1 h-4 w-4 shrink-0 accent-[#172b42]"
-            />
-            <span>
-              I acknowledge that my information will be used to respond to this
-              enquiry. Please do not submit confidential documents through this
-              form.
-            </span>
-          </label>
-          {fieldError("privacyConsent")}
-        </div>
+        <p className="mt-5 text-xs leading-5 text-slate-500">
+          By submitting this form, you agree that your name and phone number
+          may be used to respond to your enquiry. Please do not submit
+          confidential documents through this form.
+        </p>
 
         <button
           type="submit"
           disabled={!canSubmit}
-          className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-[#172b42] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#263f59] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:opacity-80"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#172b42] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#263f59] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:opacity-80 sm:w-auto"
         >
           {isSubmitting ? (
             <>

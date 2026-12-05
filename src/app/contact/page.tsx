@@ -5,12 +5,34 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Submit an enquiry about business finance, insolvency, capital markets or taxation support.",
+    "Contact IBC Banking Financial Solutions for enquiries about banking and finance, IBC and NCLT consultancy, capital markets, taxation and compliance.",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "IBC Banking Financial Solutions",
+    title: "Contact Us | IBC Banking Financial Solutions",
+    description:
+      "Get in touch with IBC Banking Financial Solutions or submit a short business enquiry.",
+  },
 };
+
+const contactEmails = [
+  {
+    title: "General Enquiries",
+    email: "ibcbankingfinancialsolutions@gmail.com",
+    description: "For general questions and business enquiries.",
+  },
+  {
+    title: "Additional Contact Email",
+    email: "", // Add the second email address here when it is available.
+    description: "An additional contact address will be listed here.",
+  },
+];
 
 export default function ContactPage() {
   return (
     <main>
+      {/* Hero Section */}
       <section className="bg-[#172b42] text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#e3c797]">
@@ -18,106 +40,104 @@ export default function ContactPage() {
           </p>
 
           <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-            Tell us what your business needs.
+            Let&apos;s discuss your business requirements.
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300">
-            Choose the relevant service area and briefly describe your
-            requirement. The enquiry can then be reviewed for the appropriate
-            next step.
+            Contact us directly or submit a short enquiry. Share your name,
+            phone number and the service you are looking for so the relevant
+            team can follow up with you.
           </p>
         </div>
       </section>
 
+      {/* Contact Details and Enquiry Form */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          {/* Email information */}
           <aside>
-            <h2 className="text-2xl font-semibold text-[#172b42]">
-              Before you submit
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b40]">
+              Get in Touch
+            </p>
+
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#172b42] sm:text-3xl">
+              Contact Information
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              A brief description of your business is enough for the initial
-              enquiry. Please share your financials as per your public domain,
-              identity documents, account details or other sensitive records in
-              this form.
+              You can reach IBC Banking Financial Solutions through the email
+              addresses below. For a callback, use the short enquiry form.
             </p>
 
-            <div className="mt-8 space-y-5">
-              <div className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935]">
-                  <MessageSquare size={21} />
-                </span>
+            <div className="mt-8 space-y-4">
+              {contactEmails.map((contact) => (
+                <div
+                  key={contact.title}
+                  className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935]">
+                    <Mail size={21} />
+                  </span>
 
-                <div>
-                  <h3 className="font-semibold text-[#172b42]">
-                    Describe your requirement
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
-                    Select one of the four service areas or choose General
-                    Enquiry.
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold text-[#172b42]">
+                      {contact.title}
+                    </h3>
+
+                    {contact.email ? (
+                      <a
+                        href={`mailto:${contact.email}`}
+                        className="mt-1 inline-block break-all text-sm font-medium text-[#8d6935] transition-colors hover:text-[#172b42] hover:underline"
+                      >
+                        {contact.email}
+                      </a>
+                    ) : (
+                      <p className="mt-1 text-sm font-medium text-slate-400">
+                        Second email address will be added here.
+                      </p>
+                    )}
+
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
+                      {contact.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              ))}
+            </div>
 
-              <div className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935]">
-                  <Mail size={21} />
-                </span>
-
-                <div>
-                  <h3 className="font-semibold text-[#172b42]">
-                    Provide a valid email address
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
-                    The contact details will be used to respond to your enquiry.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935]">
-                  <ShieldCheck size={21} />
-                </span>
-
-                <div>
-                  <h3 className="font-semibold text-[#172b42]">
-                    Professional engagement
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
-                    Submitting an enquiry does not automatically create a
-                    professional-client relationship.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f3eee4] text-[#8d6935]">
-                  <Mail size={21} />
-                </span>
-
-                <div>
-                  <h3 className="font-semibold text-[#172b42]">
-                    Email Us Directly
-                  </h3>
-
-                  <a
-                    href="mailto:ibcbankingfinancialsolutions@gmail.com"
-                    className="mt-1 inline-block text-sm font-medium text-[#8d6935] transition-colors hover:text-[#172b42] hover:underline"
-                  >
-                    ibcbankingfinancialsolutions@gmail.com
-                  </a>
-
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
-                    You can also reach us directly through email for business
-                    enquiries.
-                  </p>
-                </div>
+            <div className="mt-6 flex gap-4 rounded-2xl bg-[#f7f6f2] p-5 sm:p-6">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#8d6935]">
+                <ShieldCheck size={21} />
+              </span>
+              <div>
+                <h3 className="font-semibold text-[#172b42]">
+                  Enquiry and engagement
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-slate-600">
+                  Submitting an enquiry does not automatically create a
+                  professional-client relationship. Any services remain
+                  subject to confirmation of the provider, scope and engagement
+                  terms.
+                </p>
               </div>
             </div>
           </aside>
 
+          {/* Compact Enquiry Form */}
           <div>
+            <div className="mb-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a47b40]">
+                Send an Enquiry
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#172b42] sm:text-3xl">
+                Request a callback
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                Fill in these three details and the relevant team can contact
+                you by phone.
+              </p>
+            </div>
+
             <ContactForm />
           </div>
         </div>

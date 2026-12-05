@@ -65,29 +65,19 @@ export async function POST(request: Request) {
     return jsonMessage("The submitted form is too large.", 413);
   }
 
-  let payload: unknown;
-
   const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
   const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
 
   if (!upstashUrl || !upstashToken) {
     console.error("Upstash Redis environment variables are missing.");
-
-    return Response.json(
-      { message: "The contact service is temporarily unavailable." },
-      { status: 503 },
-    );
+    return jsonMessage("The contact service is temporarily unavailable.", 503);
   }
 
   const clientIp = getClientIp(request);
 
   if (!clientIp) {
     console.error("Could not determine the client IP for rate limiting.");
-
-    return Response.json(
-      { message: "The contact service is temporarily unavailable." },
-      { status: 503 },
-    );
+    return jsonMessage("The contact service is temporarily unavailable.", 503);
   }
 
   try {
@@ -106,16 +96,16 @@ export async function POST(request: Request) {
         },
         {
           status: 429,
-          headers: {
-            "Retry-After": String(retryAfterSeconds),
-          },
+          headers: { "Retry-After": String(retryAfterSeconds) },
         },
       );
     }
   } catch (error) {
-    // Preserve enquiries during a temporary Redis connection failure.
+    // Fail open so a temporary Redis error does not block genuine enquiries.
     console.error("Contact rate-limit check failed:", error);
   }
+
+  let payload: unknown;
 
   try {
     payload = await request.json();
@@ -141,39 +131,21 @@ export async function POST(request: Request) {
   }
 
   const name = getString(data.name);
-  const email = getString(data.email).toLowerCase();
-  const company = getString(data.company);
   const phone = getString(data.phone);
   const service = getString(data.service);
-  const message = getString(data.message);
-  const introduction = getString(data.introduction);
-  const privacyConsent = data.privacyConsent === true;
+  const phoneDigits = phone.replace(/\D/g, "");
 
   if (name.length < 2 || name.length > 100) {
     return jsonMessage("Please enter a valid name.", 400);
   }
 
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return jsonMessage("Please enter a valid email address.", 400);
-  }
-
-  if (company.length > 120 || phone.length > 30) {
-    return jsonMessage("One of the submitted fields is too long.", 400);
-  }
-
-  if (message.length < 10 || message.length > 3000) {
-    return jsonMessage(
-      "Please provide a message between 10 and 3000 characters.",
-      400,
-    );
-  }
-
-  if (introduction.length > 1000) {
-    return jsonMessage("Introduction must be 1000 characters or fewer.", 400);
-  }
-
-  if (!privacyConsent) {
-    return jsonMessage("Please acknowledge the information-use notice.", 400);
+  if (
+    phone.length > 30 ||
+    !/^[+\d().\s-]+$/.test(phone) ||
+    phoneDigits.length < 7 ||
+    phoneDigits.length > 15
+  ) {
+    return jsonMessage("Please enter a valid phone number.", 400);
   }
 
   if (!Object.prototype.hasOwnProperty.call(SERVICE_LABELS, service)) {
@@ -186,7 +158,6 @@ export async function POST(request: Request) {
 
   if (!apiKey || !contactTo || !contactFrom) {
     console.error("Contact email environment variables are missing.");
-
     return jsonMessage(
       "The enquiry service is temporarily unavailable. Please try again later.",
       503,
@@ -194,18 +165,8 @@ export async function POST(request: Request) {
   }
 
   const serviceLabel = SERVICE_LABELS[service as keyof typeof SERVICE_LABELS];
-
-  // Escape visitor-controlled values before inserting them into HTML.
   const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email);
-  const safeCompany = escapeHtml(company || "Not provided");
-  const safePhone = escapeHtml(phone || "Not provided");
-  const safeMessage = escapeHtml(message).replace(/\r\n|\r|\n/g, "<br>");
-  const safeIntroduction = escapeHtml(introduction || "Not provided").replace(
-    /\r\n|\r|\n/g,
-    "<br>",
-  );
-
+  const safePhone = escapeHtml(phone);
   const safeService = escapeHtml(serviceLabel);
   const receivedAt = new Date().toUTCString();
 
@@ -217,13 +178,11 @@ export async function POST(request: Request) {
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>New Website Enquiry</title>
       </head>
-
       <body style="margin:0;padding:0;background-color:#f3f5f8;font-family:Arial,Helvetica,sans-serif;color:#172b42;">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f3f5f8;padding:32px 12px;">
           <tr>
             <td align="center">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-
                 <tr>
                   <td style="background-color:#172b42;padding:28px 32px;">
                     <p style="margin:0 0 8px;color:#e3c797;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">
@@ -237,7 +196,6 @@ export async function POST(request: Request) {
                     </p>
                   </td>
                 </tr>
-
                 <tr>
                   <td style="padding:28px 32px 12px;">
                     <p style="margin:0 0 8px;color:#64748b;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;">
@@ -248,13 +206,11 @@ export async function POST(request: Request) {
                     </span>
                   </td>
                 </tr>
-
                 <tr>
-                  <td style="padding:16px 32px 8px;">
+                  <td style="padding:16px 32px 28px;">
                     <h2 style="margin:0 0 16px;color:#172b42;font-size:17px;">
-                      Contact details
+                      Visitor contact details
                     </h2>
-
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size:14px;line-height:1.6;">
                       <tr>
                         <td width="120" valign="top" style="padding:10px 8px 10px 0;color:#64748b;border-bottom:1px solid #edf0f4;">
@@ -265,71 +221,27 @@ export async function POST(request: Request) {
                         </td>
                       </tr>
                       <tr>
-                        <td valign="top" style="padding:10px 8px 10px 0;color:#64748b;border-bottom:1px solid #edf0f4;">
-                          Email address
-                        </td>
-                        <td valign="top" style="padding:10px 0;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere;">
-                          <a href="mailto:${safeEmail}" style="color:#8d6935;text-decoration:underline;">
-                            ${safeEmail}
-                          </a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td valign="top" style="padding:10px 8px 10px 0;color:#64748b;border-bottom:1px solid #edf0f4;">
-                          Company
-                        </td>
-                        <td valign="top" style="padding:10px 0;color:#172b42;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere;">
-                          ${safeCompany}
-                        </td>
-                      </tr>
-                      <tr>
                         <td valign="top" style="padding:10px 8px 10px 0;color:#64748b;">
-                          Phone
+                          Phone number
                         </td>
-                        <td valign="top" style="padding:10px 0;color:#172b42;overflow-wrap:anywhere;">
+                        <td valign="top" style="padding:10px 0;color:#172b42;font-weight:bold;overflow-wrap:anywhere;">
                           ${safePhone}
                         </td>
                       </tr>
                     </table>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:16px 32px 8px;">
-                    <h2 style="margin:0 0 12px;color:#172b42;font-size:17px;">
-                      Introduction
-                    </h2>
-                    <div style="padding:18px;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:#334155;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">
-                      ${safeIntroduction}
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:20px 32px 28px;">
-                    <h2 style="margin:0 0 12px;color:#172b42;font-size:17px;">
-                      Enquiry message
-                    </h2>
-
-                    <div style="padding:18px;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:#334155;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">
-                      ${safeMessage}
-                    </div>
-
-                    <p style="margin:20px 0 0;font-size:14px;line-height:1.7;">
-                      <a href="mailto:${safeEmail}" style="display:inline-block;background-color:#172b42;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:6px;">
-                        Reply to Enquirer
-                      </a>
+                    <p style="margin:20px 0 0;padding:14px;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:#475569;font-size:13px;line-height:1.7;">
+                      The visitor requested a callback. Please contact them using the phone number above.
                     </p>
                   </td>
                 </tr>
-
                 <tr>
                   <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:18px 32px;">
                     <p style="margin:0;color:#64748b;font-size:11px;line-height:1.7;">
-                      This notification was generated by the IBC Banking Financial Solutions website contact form.
+                      This notification was generated by the IBC Banking Financial Solutions website contact form.<br>
                       Received: ${escapeHtml(receivedAt)}.
                     </p>
                   </td>
                 </tr>
-
               </table>
             </td>
           </tr>
@@ -344,15 +256,10 @@ export async function POST(request: Request) {
     "",
     `Service: ${serviceLabel}`,
     `Name: ${name}`,
-    `Email: ${email}`,
-    `Company: ${company || "Not provided"}`,
-    `Phone: ${phone || "Not provided"}`,
+    `Phone: ${phone}`,
     "",
-    "INTRODUCTION",
-    introduction || "Not provided",
-    "",
-    "ENQUIRY MESSAGE",
-    message,
+    "FOLLOW-UP",
+    "The visitor requested a callback. Please contact them using the phone number above.",
     "",
     `Received: ${receivedAt}`,
   ].join("\n");
@@ -363,7 +270,6 @@ export async function POST(request: Request) {
     const { error } = await resend.emails.send({
       from: contactFrom,
       to: contactTo,
-      replyTo: email,
       subject: `New Enquiry | ${serviceLabel}`,
       html,
       text,
@@ -371,7 +277,6 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Email provider rejected the enquiry:", error);
-
       return jsonMessage(
         "We could not send your enquiry right now. Please try again later.",
         502,
@@ -380,11 +285,10 @@ export async function POST(request: Request) {
 
     return Response.json({
       message:
-        "Your enquiry has been submitted successfully. Thank you for contacting IBC Banking Financial Solutions.",
+        "Your enquiry has been submitted successfully. Our team will contact you by phone.",
     });
   } catch (error) {
     console.error("Unexpected contact email error:", error);
-
     return jsonMessage(
       "We could not process your enquiry right now. Please try again later.",
       500,
