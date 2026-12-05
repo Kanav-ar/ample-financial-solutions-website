@@ -10,7 +10,7 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Business & Financial Advisory Services",
+  title: "Insolvency & Banking Financial solutions",
 
   description:
     "Explore business advisory support across credit and banking, " +
