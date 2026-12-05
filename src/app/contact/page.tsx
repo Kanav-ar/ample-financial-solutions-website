@@ -22,11 +22,11 @@ const contactEmails = [
     email: "ibcbankingfinancialsolutions@gmail.com",
     description: "For general questions and business enquiries.",
   },
-  {
-    title: "Additional Contact Email",
-    email: "", // Add the second email address here when it is available.
-    description: "An additional contact address will be listed here.",
-  },
+  // {
+  //   title: "Additional Contact Email",
+  //   email: "", // Add the second email address here when it is available.
+  //   description: "An additional contact address will be listed here.",
+  // },
 ];
 
 export default function ContactPage() {
